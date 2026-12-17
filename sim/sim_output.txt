@@ -1,0 +1,95 @@
+
+== Base assumptions
+exact 5-way accuracy 91% | 3-way (known/misbelief/not learned) agreement with truth 94% kappa 0.90
+split-half agreement (S,K vs Sr,Kr) 69% kappa 0.52 | Spearman-Brown full-length estimate 0.69
+test-retest, full 4-form set twice: same code 85% kappa 0.77 | among facts not known both times 72%
+recall K 98%, A 88%, B 69%, C 86%, D 61%
+precision K 97%, A 90%, B 64%, C 86%, D 74%
+confusion (row truth -> col diagnosis)
+  K {"K":9525,"A":20,"B":0,"C":131,"D":53}
+  A {"K":59,"A":4773,"B":185,"C":395,"D":8}
+  B {"K":3,"A":119,"B":380,"C":48,"D":0}
+  C {"K":165,"A":376,"B":33,"C":3427,"D":3}
+  D {"K":104,"A":6,"B":0,"C":7,"D":180}
+
+== Guessers overconfident (C taps sure/think 70%)
+exact 5-way accuracy 84% | 3-way (known/misbelief/not learned) agreement with truth 86% kappa 0.77
+split-half agreement (S,K vs Sr,Kr) 68% kappa 0.48 | Spearman-Brown full-length estimate 0.65
+test-retest, full 4-form set twice: same code 78% kappa 0.64 | among facts not known both times 58%
+recall K 98%, A 88%, B 69%, C 49%, D 61%
+precision K 93%, A 77%, B 55%, C 77%, D 67%
+confusion (row truth -> col diagnosis)
+  K {"K":9525,"A":20,"B":0,"C":131,"D":53}
+  A {"K":59,"A":4773,"B":185,"C":395,"D":8}
+  B {"K":3,"A":119,"B":380,"C":48,"D":0}
+  C {"K":593,"A":1317,"B":121,"C":1947,"D":26}
+  D {"K":104,"A":6,"B":0,"C":7,"D":180}
+
+== Wrong beliefs less consistent (30% answered the true way)
+exact 5-way accuracy 88% | 3-way (known/misbelief/not learned) agreement with truth 90% kappa 0.84
+split-half agreement (S,K vs Sr,Kr) 65% kappa 0.46 | Spearman-Brown full-length estimate 0.63
+test-retest, full 4-form set twice: same code 80% kappa 0.68 | among facts not known both times 62%
+recall K 98%, A 75%, B 62%, C 86%, D 61%
+precision K 94%, A 89%, B 63%, C 77%, D 65%
+confusion (row truth -> col diagnosis)
+  K {"K":9525,"A":20,"B":0,"C":131,"D":53}
+  A {"K":358,"A":4084,"B":165,"C":775,"D":38}
+  B {"K":18,"A":102,"B":341,"C":87,"D":2}
+  C {"K":165,"A":376,"B":33,"C":3427,"D":3}
+  D {"K":104,"A":6,"B":0,"C":7,"D":180}
+
+== More careless slips (12%)
+exact 5-way accuracy 89% | 3-way (known/misbelief/not learned) agreement with truth 92% kappa 0.87
+split-half agreement (S,K vs Sr,Kr) 62% kappa 0.42 | Spearman-Brown full-length estimate 0.59
+test-retest, full 4-form set twice: same code 81% kappa 0.71 | among facts not known both times 67%
+recall K 93%, A 88%, B 69%, C 86%, D 56%
+precision K 96%, A 88%, B 64%, C 80%, D 55%
+confusion (row truth -> col diagnosis)
+  K {"K":9062,"A":132,"B":0,"C":408,"D":127}
+  A {"K":59,"A":4773,"B":185,"C":395,"D":8}
+  B {"K":3,"A":119,"B":380,"C":48,"D":0}
+  C {"K":165,"A":376,"B":33,"C":3427,"D":3}
+  D {"K":103,"A":18,"B":0,"C":10,"D":166}
+
+== Base, with a third twin pair (6 forms per fact)
+exact 5-way accuracy 94% | 3-way (known/misbelief/not learned) agreement with truth 97% kappa 0.95
+split-half agreement (S,K vs Sr,Kr) 70% kappa 0.53 | Spearman-Brown full-length estimate 0.69
+test-retest, full 4-form set twice: same code 90% kappa 0.85 | among facts not known both times 81%
+recall K 99%, A 91%, B 72%, C 94%, D 59%
+precision K 98%, A 94%, B 62%, C 92%, D 73%
+confusion (row truth -> col diagnosis)
+  K {"K":9570,"A":3,"B":0,"C":40,"D":61}
+  A {"K":12,"A":4964,"B":207,"C":269,"D":4}
+  B {"K":0,"A":126,"B":374,"C":17,"D":0}
+  C {"K":50,"A":175,"B":18,"C":3805,"D":2}
+  D {"K":120,"A":2,"B":0,"C":2,"D":179}
+
+== Overconfident guessers, 6 forms
+exact 5-way accuracy 87% | 3-way (known/misbelief/not learned) agreement with truth 90% kappa 0.84
+split-half agreement (S,K vs Sr,Kr) 69% kappa 0.49 | Spearman-Brown full-length estimate 0.66
+test-retest, full 4-form set twice: same code 81% kappa 0.70 | among facts not known both times 64%
+recall K 99%, A 91%, B 72%, C 59%, D 59%
+precision K 95%, A 79%, B 55%, C 88%, D 64%
+confusion (row truth -> col diagnosis)
+  K {"K":9570,"A":3,"B":0,"C":40,"D":61}
+  A {"K":12,"A":4964,"B":207,"C":269,"D":4}
+  B {"K":0,"A":126,"B":374,"C":17,"D":0}
+  C {"K":352,"A":1180,"B":97,"C":2384,"D":37}
+  D {"K":120,"A":2,"B":0,"C":2,"D":179}
+
+== Claim 3 power (two-sided 5%), 20 repaired facts per student, plain re-read base 55%
+lift +8pp  N=10  within-student 13%  between-student 7%
+lift +8pp  N=20  within-student 24%  between-student 10%
+lift +8pp  N=30  within-student 36%  between-student 15%
+lift +8pp  N=40  within-student 47%  between-student 18%
+lift +8pp  N=60  within-student 65%  between-student 26%
+lift +12pp  N=10  within-student 24%  between-student 11%
+lift +12pp  N=20  within-student 50%  between-student 19%
+lift +12pp  N=30  within-student 69%  between-student 28%
+lift +12pp  N=40  within-student 82%  between-student 35%
+lift +12pp  N=60  within-student 94%  between-student 51%
+lift +15pp  N=10  within-student 39%  between-student 15%
+lift +15pp  N=20  within-student 70%  between-student 29%
+lift +15pp  N=30  within-student 88%  between-student 41%
+lift +15pp  N=40  within-student 95%  between-student 54%
+lift +15pp  N=60  within-student 99%  between-student 72%

@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "Polity Engine",
+    "slug": "polity-engine",
+    "version": "1.0.0",
+    "scheme": "polity",
+    "userInterfaceStyle": "automatic",
+    "web": { "output": "single", "name": "Polity Engine" },
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": true, "reactCompiler": true }
+  }
+}
