@@ -9,6 +9,8 @@ export default function Layout() {
     <ThemeProvider value={{ ...base, colors: { ...base.colors, background: bg, card: bg, primary: '#e3120b' } }}>
       <Stack screenOptions={{ headerShadowVisible: false, headerBackTitle: 'Back' }}>
         <Stack.Screen name="index" options={{ title: 'Polity' }} />
+        <Stack.Screen name="placement" options={{ title: 'Placement' }} />
+        <Stack.Screen name="map" options={{ title: 'Your level' }} />
         <Stack.Screen name="diagnose/[unit]" options={{ title: 'Diagnose' }} />
         <Stack.Screen name="results/[unit]" options={{ title: 'Diagnosis' }} />
         <Stack.Screen name="repair/[fact]" options={{ title: 'Repair' }} />

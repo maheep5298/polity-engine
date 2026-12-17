@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, Text, View } from 'react-native';
 
 import { Bar, Button, H1, H2, P, Panel, s, Screen, Stat, useTheme } from '@/ui/kit';
+import { overall } from '@/engine/placement';
 import { CONTENT, dueFacts, isMastered, median, unitFacts, useStore } from '@/store/useStore';
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
   const due = dueFacts(st).length;
   const recent = st.events.filter((e) => e.form !== 'MCQ').slice(-40).map((e) => e.ms);
   const med = median(recent);
+  const placed = st.placements.length ? overall(CONTENT, st.placements[st.placements.length - 1]) : null;
 
   return (
     <View style={{ flex: 1, backgroundColor: t.bg }}>
@@ -18,9 +20,24 @@ export default function Home() {
       <Screen>
         <H1>Polity, one fact at a time</H1>
         <P soft>
-          Every fact is asked four ways. The engine works out why you miss it, from your own answers and how sure you were, and gives the repair that fits. Each one is checked against
-          the bare text of the Constitution.
+          First it finds what you already know. Then every weak fact is asked four ways, the engine works out why you miss it from your own answers and how sure you were, and gives the
+          repair that fits. Each fact is checked against the bare text of the Constitution.
         </P>
+        {!placed ? (
+          <Panel>
+            <Text style={{ color: t.ink, fontSize: 19, fontWeight: '700' }}>Step 1: find your level</Text>
+            <Text style={{ color: t.soft, fontSize: 15, lineHeight: 22 }}>30 statements across all 10 units, about 3 minutes, no teaching. You get a map of what you know and where to start.</Text>
+            <Button label="Start placement" onPress={() => router.push('/placement')} />
+          </Panel>
+        ) : (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/map')}>
+            <Panel>
+              <Text style={{ color: t.soft, fontSize: 13 }}>Your level</Text>
+              <Text style={{ color: t.ink, fontSize: 19, fontWeight: '700' }}>≈{placed.est} of {placed.total} facts likely known</Text>
+              <Text style={{ color: t.slate, fontSize: 15 }}>See your map and where to start</Text>
+            </Panel>
+          </Pressable>
+        )}
         <View style={[s.row, { gap: 18 }]}>
           <Stat value={`${mastered}/${CONTENT.facts.length}`} label="facts mastered" />
           <Stat value={String(due)} label="due for review" />

@@ -5,13 +5,14 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import content from '@/content/polity.json';
 import { diagnose } from '@/engine/diagnose';
 import { bkt, MASTERED, pinDue, review, type StoredCard } from '@/engine/learn';
+import type { PlacementRun } from '@/engine/placement';
 import type { Answers, Code, Conf, Content, Diagnosis, Fact, Form, McqKind } from '@/engine/types';
 
 export const CONTENT = content as unknown as Content;
 export const factById = (id: number) => CONTENT.facts.find((f) => f.id === id)!;
 export const unitFacts = (u: number) => CONTENT.facts.filter((f) => f.unit === u);
 
-export type EventKind = 'diag' | 'retest' | 'drill' | 'review';
+export type EventKind = 'placement' | 'diag' | 'retest' | 'drill' | 'review';
 export interface AnswerEvent { at: number; kind: EventKind; fact: number; form: Form | 'N' | 'MCQ'; correct: boolean; conf: Conf; ms: number }
 export type SelfReport = Code | 'E' | 'none';
 export interface DiagRecord { at: number; answers: Answers; mcq?: McqKind; result: Diagnosis; self?: SelfReport; arm?: 'matched' | 'plain'; repairedAt?: number }
@@ -25,6 +26,8 @@ interface State {
   pKnown: Record<number, number>;
   lastForm: Record<number, string>;
   pilot: boolean;
+  placements: PlacementRun[];
+  savePlacement: (run: PlacementRun) => void;
   answer: (e: Omit<AnswerEvent, 'at'>) => void;
   finishDiagnosis: (facts: Fact[], answers: Record<number, Answers>, mcq: Record<number, McqKind | undefined>, isRetest: boolean) => void;
   setSelf: (fact: number, s: SelfReport) => void;
@@ -34,7 +37,7 @@ interface State {
   reset: () => void;
 }
 
-const empty = { events: [], diag: {}, retest: {}, cards: {}, pKnown: {}, lastForm: {}, pilot: false };
+const empty = { events: [], diag: {}, retest: {}, cards: {}, pKnown: {}, lastForm: {}, pilot: false, placements: [] as PlacementRun[] };
 
 export const useStore = create<State>()(
   persist(
@@ -79,10 +82,17 @@ export const useStore = create<State>()(
           return { cards: { ...s.cards, [fact]: card }, lastForm: { ...s.lastForm, [fact]: form } };
         });
       },
+      savePlacement: (run) => set((s) => ({ placements: [...s.placements, run] })),
       setPilot: (pilot) => set({ pilot }),
       reset: () => set({ ...empty }),
     }),
-    { name: 'polity-engine-v1', storage: createJSONStorage(() => AsyncStorage), version: 1 },
+    {
+      name: 'polity-engine-v1',
+      storage: createJSONStorage(() => AsyncStorage),
+      version: 2,
+      // v1 had no placement history; keep everything else as it was.
+      migrate: (old) => ({ ...(old as object), placements: (old as { placements?: PlacementRun[] }).placements ?? [] }) as State,
+    },
   ),
 );
 
